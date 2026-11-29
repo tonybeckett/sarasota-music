@@ -587,10 +587,27 @@
   #by-genre tbody.area-block { scroll-margin-top: 3rem; }
   #all-restaurants .venue-list { margin-top: 0; padding-top: 0; border-top: none; }
   #all-restaurants .venue-list h2 { font-size: 1.1rem; }
+  #by-area .vb-table, #by-venue .vb-table, #by-genre .vb-table {
+    table-layout: fixed;
+  }
+  /* Size the Price col in the same 25ch as td.cover (.86rem), so the column holds. */
+  #by-area .vb-table col.col-price,
+  #by-venue .vb-table col.col-price,
+  #by-genre .vb-table col.col-price {
+    width: 25ch;
+    max-width: 25ch;
+    font-size: .86rem;
+  }
   #by-area td.cover, #by-venue td.cover, #by-genre td.cover,
   #by-area thead th:nth-child(2), #by-venue thead th:nth-child(2), #by-genre thead th:nth-child(2) {
-    width: 1%;
-    white-space: nowrap;
+    width: 25ch;
+    max-width: 25ch;
+  }
+  #by-area td.cover, #by-venue td.cover, #by-genre td.cover,
+  #by-area thead th:nth-child(2), #by-venue thead th:nth-child(2), #by-genre thead th:nth-child(2) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   @media (max-width: 40rem) {
     .tablist { flex-wrap: wrap; }
@@ -781,7 +798,7 @@
 <div class="wrap">
   <header>
     <h1>Sarasota-Area Watercraft</h1>
-    <p class="updated" style="margin:4px 0 12px;font-size:0.95rem;color:#555;">Updated Sunday, November 29, 2026, 10:47 AM ET</p>
+    <p class="updated" style="margin:4px 0 12px;font-size:0.95rem;color:#555;">Updated Sunday, November 29, 2026, 11:39 AM ET</p>
     <div class="tablist" role="tablist" aria-label="Listing views">
       <button type="button" role="tab" id="tab-by-area" aria-controls="by-area" aria-selected="true" tabindex="0">By Area</button>
       <button type="button" role="tab" id="tab-by-genre" aria-controls="by-genre" aria-selected="false" tabindex="-1">By Category</button>
@@ -797,6 +814,7 @@
 <nav class="area-nav-wrap" id="area-nav" aria-label="Jump to area"><ul class="area-nav"><li><a href="#area-anna-maria-bradenton-beach">Anna Maria Island &amp; Bradenton Beach <span class="an-count">6 listings</span></a></li><li><a href="#area-longboat-key">Longboat Key <span class="an-count">6 listings</span></a></li><li><a href="#area-bradenton-cortez-ellenton">Bradenton, Cortez &amp; Ellenton <span class="an-count">4 listings</span></a></li><li><a href="#area-st-armands">St. Armands <span class="an-count">6 listings</span></a></li><li><a href="#area-downtown-sarasota">Downtown Sarasota <span class="an-count">7 listings</span></a></li><li><a href="#area-sarasota-other">Sarasota (other) <span class="an-count">6 listings</span></a></li><li><a href="#area-siesta-key">Siesta Key <span class="an-count">12 listings</span></a></li><li><a href="#area-osprey-casey-key">Osprey &amp; Casey Key <span class="an-count">4 listings</span></a></li><li><a href="#area-venice-wellen-park">Venice &amp; Wellen Park <span class="an-count">10 listings</span></a></li><li><a href="#area-nokomis-englewood">Nokomis &amp; Englewood <span class="an-count">6 listings</span></a></li><li><a href="#area-boca-grande">Boca Grande <span class="an-count">1 listing</span></a></li></ul></nav>
 <div class="scroll">
 <table class="vb-table">
+<colgroup><col class="col-genre"><col class="col-price"><col class="col-note"></colgroup>
 <caption>68 listings in 11 areas, north to south</caption>
 <thead><tr><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>
 <tbody class="area-block" id="area-anna-maria-bradenton-beach" data-fold="fold-area-anna-maria-bradenton-beach"><tr class="area-head"><th scope="rowgroup" colspan="3"><div class="head-row"><button type="button" class="fold-toggle" data-fold="fold-area-anna-maria-bradenton-beach" data-label="Anna Maria Island &amp; Bradenton Beach (6 listings)" aria-expanded="true" aria-controls="fold-area-anna-maria-bradenton-beach" aria-label="Collapse Anna Maria Island &amp; Bradenton Beach (6 listings)"><span class="fold-chevron" aria-hidden="true">▾</span></button><div class="head-row-text"><h2 class="area-name">Anna Maria Island &amp; Bradenton Beach<span class="fold-count" data-count="6">(6)</span></h2><p class="area-count">6 listings</p></div><div class="head-row-actions"><button type="button" class="to-top" aria-label="Back to top" title="Back to top">↑ Top</button></div></div></th></tr></tbody>
@@ -954,6 +972,7 @@
 <nav class="genre-nav-wrap" id="genre-nav" aria-label="Jump to category"><ul class="genre-nav"><li><a href="#genre-boat-rentals">Boat rentals <span class="an-count">17</span></a></li><li><a href="#genre-kayak">Kayak rentals &amp; tours <span class="an-count">20</span></a></li><li><a href="#genre-jet-ski">Jet ski rentals &amp; tours <span class="an-count">13</span></a></li><li><a href="#genre-paddleboard">Paddleboard (SUP) rentals <span class="an-count">15</span></a></li><li><a href="#genre-fishing-charters">Fishing charters <span class="an-count">8</span></a></li><li><a href="#genre-marinas">Marinas <span class="an-count">9</span></a></li><li><a href="#genre-dock-and-dine">Boat-accessible restaurants <span class="an-count">22</span></a></li></ul></nav>
 <div class="scroll">
 <table class="vb-table">
+<colgroup><col class="col-genre"><col class="col-price"><col class="col-note"></colgroup>
 <caption>Listings grouped by category</caption>
 <thead><tr><th scope="col">City</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>
 <tbody class="area-block" id="genre-boat-rentals" data-fold="fold-genre-boat-rentals"><tr class="area-head"><th scope="rowgroup" colspan="3"><div class="head-row"><button type="button" class="fold-toggle" data-fold="fold-genre-boat-rentals" data-label="Boat rentals (17 listings)" aria-expanded="true" aria-controls="fold-genre-boat-rentals" aria-label="Collapse Boat rentals (17 listings)"><span class="fold-chevron" aria-hidden="true">▾</span></button><div class="head-row-text"><h2 class="area-name">Boat rentals<span class="fold-count" data-count="17">(17)</span></h2><p class="area-count">17 listings</p></div><div class="head-row-actions"><button type="button" class="to-top" aria-label="Back to top" title="Back to top">↑ Top</button></div></div></th></tr></tbody>
@@ -1180,6 +1199,7 @@
 <nav class="letter-nav-wrap" id="letter-nav" aria-label="Jump to name letter"><ul class="letter-nav"><li><span class="letter-off" aria-disabled="true">#</span></li><li><a href="#venue-a">A</a></li><li><a href="#venue-b">B</a></li><li><a href="#venue-c">C</a></li><li><a href="#venue-d">D</a></li><li><a href="#venue-e">E</a></li><li><a href="#venue-f">F</a></li><li><a href="#venue-g">G</a></li><li><a href="#venue-h">H</a></li><li><span class="letter-off" aria-disabled="true">I</span></li><li><a href="#venue-j">J</a></li><li><a href="#venue-k">K</a></li><li><a href="#venue-l">L</a></li><li><a href="#venue-m">M</a></li><li><a href="#venue-n">N</a></li><li><a href="#venue-o">O</a></li><li><a href="#venue-p">P</a></li><li><span class="letter-off" aria-disabled="true">Q</span></li><li><a href="#venue-r">R</a></li><li><a href="#venue-s">S</a></li><li><a href="#venue-t">T</a></li><li><span class="letter-off" aria-disabled="true">U</span></li><li><a href="#venue-v">V</a></li><li><a href="#venue-w">W</a></li><li><span class="letter-off" aria-disabled="true">X</span></li><li><span class="letter-off" aria-disabled="true">Y</span></li><li><span class="letter-off" aria-disabled="true">Z</span></li></ul></nav>
 <div class="scroll">
 <table class="vb-table">
+<colgroup><col class="col-genre"><col class="col-price"><col class="col-note"></colgroup>
 <caption>68 listings, A–Z</caption>
 <thead><tr><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Note</th></tr></thead>
 <tbody class="letter-block" id="venue-letter-a" data-fold="fold-letter-a"><tr class="letter-head"><th scope="rowgroup" colspan="3"><div class="head-row"><button type="button" class="fold-toggle" data-fold="fold-letter-a" data-label="A (3 listings)" aria-expanded="true" aria-controls="fold-letter-a" aria-label="Collapse A (3 listings)"><span class="fold-chevron" aria-hidden="true">▾</span></button><div class="head-row-text"><h2 class="letter-name">A<span class="fold-count" data-count="3">(3)</span></h2><p class="letter-count">3 listings</p></div><div class="head-row-actions"><button type="button" class="to-top" aria-label="Back to top" title="Back to top">↑ Top</button></div></div></th></tr></tbody>
@@ -1382,7 +1402,7 @@
     </ul>
     <p>Listings were checked against each business’s official website on November 29, 2026, and against Visit Sarasota County’s September 16, 2026 boat-rental guide, June 9, 2026 kayakers’ guide, September 2, 2026 waterfront and boat-up dining guide, and October 16, 2026 six-keys dining guide. ICW and channel markers are included only when a source stated them; otherwise the listing reads “ICW marker: not listed.” Hours, rates, fleet details and dockage change, especially in season; confirm directly before you go.</p>
   </section>
-  <footer class="gen">Updated Sunday, November 29, 2026, 10:47 AM ET</footer>
+  <footer class="gen">Updated Sunday, November 29, 2026, 11:39 AM ET</footer>
     <p class="copyright">© 2026 Tony Beckett. All rights reserved.</p>
 
 </div>
