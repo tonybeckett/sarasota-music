@@ -590,24 +590,60 @@
   #by-area .vb-table, #by-venue .vb-table, #by-genre .vb-table {
     table-layout: fixed;
   }
-  /* Size the Price col in the same 25ch as td.cover (.86rem), so the column holds. */
+  /* Size the Price col in the same 35ch as td.cover (.86rem), so the column holds. */
   #by-area .vb-table col.col-price,
   #by-venue .vb-table col.col-price,
   #by-genre .vb-table col.col-price {
-    width: 25ch;
-    max-width: 25ch;
+    width: 35ch;
+    max-width: 35ch;
     font-size: .86rem;
   }
   #by-area td.cover, #by-venue td.cover, #by-genre td.cover,
   #by-area thead th:nth-child(2), #by-venue thead th:nth-child(2), #by-genre thead th:nth-child(2) {
-    width: 25ch;
-    max-width: 25ch;
+    width: 35ch;
+    max-width: 35ch;
   }
   #by-area td.cover, #by-venue td.cover, #by-genre td.cover,
   #by-area thead th:nth-child(2), #by-venue thead th:nth-child(2), #by-genre thead th:nth-child(2) {
     white-space: normal;
     overflow-wrap: anywhere;
     word-break: break-word;
+  }
+  /* Last column (Note): 50ch wide with wrapping, same fixed-layout + colgroup approach. */
+  #by-area .vb-table col.col-note,
+  #by-venue .vb-table col.col-note,
+  #by-genre .vb-table col.col-note,
+  #by-area td.vb-note, #by-venue td.vb-note, #by-genre td.vb-note,
+  #by-area thead th:nth-child(3), #by-venue thead th:nth-child(3), #by-genre thead th:nth-child(3) {
+    width: 50ch;
+    max-width: 50ch;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* First column (Category / City): fixed 22ch with wrapping, so table-layout: fixed
+     can no longer squeeze it to (near) zero and let its text spill over Price.
+     22ch fits the longest unbreakable word, "Boat-accessible". */
+  /* No width on col.col-genre: the first column takes any spare room on wide screens,
+     so Price stays 35ch and Note stays 50ch there; the table min-width below keeps it >= 22ch. */
+  #by-area td.genre, #by-venue td.genre, #by-genre td.genre,
+  #by-area thead th:nth-child(1), #by-venue thead th:nth-child(1), #by-genre thead th:nth-child(1) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Table is at least the sum of its columns: 22ch (col 1) + 35ch of the .86rem Price
+     font (= 35 * .86/.92 = 32.7ch of the table font) + 50ch (Note). When the wrapper is
+     narrower than that, the wrapper scrolls sideways instead of squeezing columns. */
+  #by-area .vb-table, #by-venue .vb-table, #by-genre .vb-table {
+    width: max(100%, calc(22ch + 32.7ch + 50ch));
+    min-width: calc(22ch + 32.7ch + 50ch) !important;
+  }
+  /* Wrapper scrolls sideways at every screen width (not only phones). The sticky
+     column header already did not stick before this change (checked at 1280px). */
+  @media screen {
+    #by-area > .scroll, #by-genre > .scroll, #by-venue > .scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
   @media (max-width: 40rem) {
     .tablist { flex-wrap: wrap; }
@@ -798,7 +834,7 @@
 <div class="wrap">
   <header>
     <h1>Sarasota-Area Watercraft</h1>
-    <p class="updated" style="margin:4px 0 12px;font-size:0.95rem;color:#555;">Updated Saturday, December 5, 2026, 11:14 AM ET</p>
+    <p class="updated" style="margin:4px 0 12px;font-size:0.95rem;color:#555;">Updated Wednesday, December 9, 2026, 9:33 AM ET</p>
     <div class="tablist" role="tablist" aria-label="Listing views">
       <button type="button" role="tab" id="tab-by-area" aria-controls="by-area" aria-selected="true" tabindex="0">By Area</button>
       <button type="button" role="tab" id="tab-by-genre" aria-controls="by-genre" aria-selected="false" tabindex="-1">By Category</button>
@@ -1402,7 +1438,7 @@
     </ul>
     <p>Listings were checked against each business’s official website on November 29, 2026, and reviewed again on December 5, 2026, for reported closures or material changes, and against Visit Sarasota County’s September 16, 2026 boat-rental guide, June 9, 2026 kayakers’ guide, September 2, 2026 waterfront and boat-up dining guide, and October 16, 2026 six-keys dining guide. ICW and channel markers are included only when a source stated them; otherwise the listing reads “ICW marker: not listed.” Hours, rates, fleet details and dockage change, especially in season; confirm directly before you go.</p>
   </section>
-  <footer class="gen">Updated Saturday, December 5, 2026, 11:14 AM ET</footer>
+  <footer class="gen">Updated Wednesday, December 9, 2026, 9:33 AM ET</footer>
     <p class="copyright">© 2026 Tony Beckett. All rights reserved.</p>
 
 </div>
