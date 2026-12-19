@@ -61,6 +61,10 @@
     .wrap { padding:1.1rem .8rem 2rem; }
   }
 </style>
+<style id="when-35ch">
+/* Dec 19, 2026 (Tony: "on all events change the date time column width to 35"): Dates and Time columns (td.timecell) capped at 35ch; longer entries wrap */
+td.timecell { width: 35ch; max-width: 35ch; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+</style>
 </head>
 <body>
 <div class="wrap">

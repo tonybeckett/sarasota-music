@@ -745,6 +745,18 @@
 #by-event tbody.venue-block.summary-jump-target > tr.vb-head > th { animation: summaryJumpFlash 2.4s ease-out; }
 @keyframes summaryJumpFlash { 0%, 35% { background: #fff1b8; box-shadow: inset 0 0 0 2px #d9a400; } 100% { background: transparent; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { #by-event tbody.venue-block.summary-jump-target > tr.vb-head > th { animation: none; background: #fff1b8; } }
+
+/* Dec 19, 2026 (Tony: "limit date time column to 20 characters (updated to 35ch) and wrap text") */
+td.vb-when { width: 35ch; max-width: 35ch; min-width: 0; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+td.stack .when { max-width: 35ch; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+td.vb-when .daycell, td.vb-when .timecell, td.stack .when .daycell, td.stack .when .timecell { white-space: normal; overflow-wrap: break-word; }
+td.vb-when .flag { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  td.vb-when { width: 35ch; max-width: 35ch; white-space: normal; overflow-wrap: break-word; }
+  td.stack .when { max-width: 35ch; white-space: normal; }
+}
+
+/* Dec 19, 2026 (Tony: "put date and time back on the same line but change the column width to 35"): the two-line layout above is reverted; date · time share one line, capped at 35ch. */
 </style>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

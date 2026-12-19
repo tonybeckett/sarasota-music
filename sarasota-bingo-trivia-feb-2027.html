@@ -981,7 +981,19 @@
   .call-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media print { .call-btn { display:none !important; } }
   body { -webkit-text-size-adjust:100%; }
-</style></head>
+</style><style id="when-35ch">
+/* By Date: keep date · time on one line when it fits in 35ch; the column may not squeeze the date/time line below min(its own length, 35ch). */
+/* Dec 19, 2026 (Tony: "on all events change the date time column width to 35"): 35ch cap, date and time stay on one line; longer entries wrap */
+td.when { width: 35ch; max-width: 35ch; min-width: 0; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+td.stack .when { width: max-content; max-width: 35ch; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+td.when .daycell, td.when .timecell, td.stack .when .daycell, td.stack .when .timecell { white-space: normal; overflow-wrap: break-word; }
+td.when .flag { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  td.when { width: 35ch; max-width: 35ch; white-space: normal; overflow-wrap: break-word; }
+  td.stack .when { width: max-content; max-width: 35ch; white-space: normal; }
+}
+</style>
+</head>
 <body>
 <div class="wrap" id="page-top">
   <header>

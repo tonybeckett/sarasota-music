@@ -754,6 +754,19 @@
   table th:nth-child(2), table td:nth-child(2) { width:25ch !important; min-width:25ch !important; max-width:25ch !important; white-space:normal !important; overflow-wrap:anywhere; word-break:normal; }
   table td:nth-child(2) * { white-space:normal !important; }
 </style>
+<style id="when-35ch">
+/* By Date: keep date · time on one line when it fits in 35ch; the column may not squeeze the date/time line below min(its own length, 35ch). */
+/* Dec 19, 2026 (Tony: "on all events change the date time column width to 35"): 35ch cap, date and time stay on one line; longer entries wrap. !important so the By Type date/time column (2nd column) is not held at 25ch by the col2-wrap rule */
+table td.vb-when { width: 35ch !important; max-width: 35ch !important; min-width: 0; white-space: normal !important; overflow-wrap: break-word; word-wrap: break-word; }
+table td.vb-when * { white-space: normal !important; }
+td.stack .when { width: max-content; max-width: 35ch; white-space: normal; overflow-wrap: break-word; word-wrap: break-word; }
+table td.vb-when .daycell, table td.vb-when .timecell, td.stack .when .daycell, td.stack .when .timecell { white-space: normal; overflow-wrap: break-word; }
+table td.vb-when .flag { max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+@media (max-width: 40rem) {
+  table td.vb-when { width: 35ch !important; max-width: 35ch !important; white-space: normal !important; overflow-wrap: break-word; }
+  td.stack .when { width: max-content; max-width: 35ch; white-space: normal; }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
