@@ -2,26 +2,78 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sarasota Events</title>
 <style>
-  :root { --bg:#f6f3ec; --ink:#1b1a17; --muted:#5f5a52; --line:#d9d3c8; --head:#111; --accent:#1e3f34; --row:#fff; --alt:#efebe3; }
+  :root { --bg:#f6f3ec; --ink:#1b1a17; --muted:#5f5a52; --line:#d9d3c8; --head:#111; --accent:#1e3f34; --row:#fff; --alt:#efebe3; --link:#1a4d8c; }
   * { box-sizing: border-box; }
   html { color-scheme: light; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Palatino Linotype", Palatino, "Iowan Old Style", "Times New Roman", serif; line-height:1.45; }
   .wrap { max-width:72rem; margin:0 auto; padding:1.75rem 1.2rem 3rem; }
   h1 { margin:0 0 .4rem; font-size:clamp(1.5rem, 2.8vw, 2.05rem); letter-spacing:-.02em; font-weight:650; color:var(--head); }
   .lede { margin:0 0 1.25rem; color:var(--muted); max-width:44rem; font-size:1rem; }
-  .section { border:1px solid var(--line); background:var(--row); margin:0 0 1.5rem; }
-  .section h2 { margin:0; text-align:left; font-weight:650; font-size:1rem; padding:.7rem .8rem; background:var(--accent); color:#f6f3ec; }
-  .section-desc { margin:0; padding:.45rem .8rem; background:var(--alt); border-bottom:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-  .section ul { list-style:none; margin:0; padding:0; }
-  .section li { border-bottom:1px solid var(--line); }
-  .section li:last-child { border-bottom:0; }
-  .section li:nth-child(even) { background:var(--alt); }
-  .section a { display:block; padding:.7rem .8rem; color:#1a4d8c; text-decoration:none; }
-  .section a:hover { background:#e7efe9; }
-  .section a b { font-weight:650; }
-  .section a span { display:block; color:var(--muted); font-size:.9rem; }
+  ul { list-style:none; margin:0; padding:0; }
+  a { color:var(--link); text-decoration:none; }
+  a b { font-weight:650; }
+  a span { display:block; color:var(--muted); font-size:.9rem; }
   footer.gen { margin-top:2rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+  img, svg { max-width:100%; }
+
+  .group { border:1px solid #b9c3cc; border-radius:8px; background:#fff; margin:0 0 1.25rem; overflow:hidden; box-shadow:0 1px 4px rgba(20,40,60,.08); }
+  .group-head { display:flex; align-items:center; gap:.6rem; padding:.45rem .8rem; color:#fff; }
+  .events .group-head { background:#14293d; }
+  .directories .group-head { background:#1d5f73; }
+  .group-head h2 { margin:0; font-size:1.12rem; font-weight:650; letter-spacing:.03em; text-transform:uppercase; }
+  .group-head .sub { font-size:.82rem; opacity:.8; }
+  .group-head .n { margin-left:auto; font-size:.78rem; background:rgba(255,255,255,.15); border-radius:4px; padding:.1rem .45rem; }
+  .tbl { width:100%; border-collapse:collapse; font-size:.95rem; }
+  .tbl > li, .tbl .tr { display:grid; grid-template-columns:minmax(11rem, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.6fr); align-items:center; gap:.6rem; padding:.38rem .8rem; border-top:1px solid #e3e8ec; }
+  .tbl .tr:nth-child(even) { background:#f4f7f9; }
+  .tbl .tr h3 { margin:0; font-size:.98rem; font-weight:650; color:#14293d; }
+  .tbl .d { color:var(--muted); font-size:.84rem; }
+  .tbl ul { display:flex; flex-wrap:wrap; gap:.3rem .45rem; }
+  .tbl li a { display:inline-block; padding:.12rem .55rem; border-radius:4px; background:#e8eef3; font-size:.9rem; }
+  .tbl li a:hover { background:#d3e0ea; }
+  .tbl li a span { display:inline; font-size:.8rem; margin-left:.35rem; }
+  .tbl .tr.feature { background:#fff7e0; }
+  .tbl .tr.feature li a { background:#14293d; color:#fff; }
+  .tbl .tr.feature li a span { color:#dfe7ee; }
+  .directories .tbl > .inner { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .directories .tr { grid-template-columns:minmax(8rem, .8fr) minmax(0, 1.6fr); border-top:1px solid #e3e8ec; }
+  .directories .tr:nth-child(odd) { border-right:1px solid #e3e8ec; }
+  .directories .tr h3 { color:#1d5f73; }
+  .directories .tbl li a { background:#e4f0f3; }
+  .directories .d { display:none; }
+  @media (max-width:820px){ .tbl .tr { grid-template-columns:minmax(9rem, 1fr) minmax(0, 1.6fr); } .tbl .d { display:none; } .directories .tbl > .inner { grid-template-columns:1fr; } .directories .tr:nth-child(odd) { border-right:0; } }
+  @media (max-width:520px){ .tbl .tr, .directories .tr { grid-template-columns:1fr; gap:.25rem; } .group-head .sub { display:none; } }
+
+  /* Phone layout */
+  @media (max-width:680px) {
+    .wrap { padding:1.1rem .75rem 2.25rem; }
+    header { text-align:center; }
+    .lede { margin-left:auto; margin-right:auto; }
+    h1 { font-size:1.7rem; }
+    footer.gen { text-align:center; }
+    .group { border-radius:10px; margin-bottom:1rem; }
+    .group-head { justify-content:center; position:relative; padding:.5rem .8rem; }
+    .group-head .sub { display:none; }
+    .group-head .n { position:absolute; right:.7rem; top:50%; transform:translateY(-50%); margin-left:0; }
+    .tbl .tr, .directories .tr { display:block; grid-template-columns:none; padding:.6rem .7rem .7rem; text-align:center; }
+    .tbl .d { display:block; margin:.1rem 0 0; }
+    .tbl .tr h3 { font-size:1.05rem; margin:0 0 .4rem; }
+    .tbl ul { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.4rem; }
+    .tbl li a { display:block; padding:.42rem .3rem; text-align:center; border-radius:6px; }
+    .tbl li a span { display:block; margin-left:0; }
+    .tbl .tr.feature .d { margin-bottom:.45rem; }
+    .tbl .tr.feature ul { grid-template-columns:1fr; }
+    .tbl .tr.feature li a { padding:.5rem .6rem; }
+    .events .tbl .tr:has(li:nth-child(2):last-child) ul { grid-template-columns:1fr; }
+    .events .tbl .tr:has(li:nth-child(2):last-child) li a { padding:.45rem .6rem; }
+    .directories .tbl > .inner { grid-template-columns:1fr; }
+    .directories .tr:nth-child(odd) { border-right:0; }
+    .directories .tr ul { grid-template-columns:1fr; }
+    .directories .tbl li a { padding:.5rem .6rem; }
+  }
+  @media (max-width:340px) { .tbl ul { grid-template-columns:1fr; } }
 </style>
+
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K6S284BR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -35,122 +87,138 @@
     <h1>Sarasota Events</h1>
     <p class="lede">Bingo and trivia, breakfast spots and bakeries, community and civic events, festivals, food and drink, live music, museums, performing arts, pubs and bars, restaurants, sports and outdoor recreation, sports centers, water activities, and watercraft around Sarasota.</p>
   </header>
-  <div class="section">
-    <h2>What's Happening This Week</h2>
-    <p class="section-desc">Everything around Sarasota this week, from all the listings</p>
-    <ul>
-      <li><a href="sarasota-week-dec14-20-2026.html"><b>Dec 14–20, 2026</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Bingo &amp; Trivia Events</h2>
-    <p class="section-desc">Bingo and trivia nights around town</p>
-    <ul>
-      <li><a href="sarasota-bingo-trivia-dec-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-bingo-trivia-jan-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-bingo-trivia-feb-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Community &amp; Civic Events</h2>
-    <p class="section-desc">Town halls, public meetings, library events, volunteer days and fundraisers</p>
-    <ul>
-      <li><a href="sarasota-community-civic-december-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-community-civic-january-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-community-civic-february-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Festival Events</h2>
-    <p class="section-desc">Festivals, fairs and community celebrations</p>
-    <ul>
-      <li><a href="sarasota-festivals-december-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-festivals-january-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-festivals-february-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Food &amp; Drink Events</h2>
-    <p class="section-desc">Food and drink events, tastings and specials</p>
-    <ul>
-      <li><a href="sarasota-food-drink-december-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-food-drink-january-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-food-drink-february-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Live Music Events</h2>
-    <ul>
-      <li><a href="sarasota-music-weekend.html"><b>This Week's Live Music</b><span>Dec 18–20, 2026</span></a></li>
-      <li><a href="sarasota-music-3-months.html"><b>Next 3 Months of Bands</b><span>Weekends, Dec 18, 2026 – Mar 21, 2027</span><span>Many venues have limited information in advance</span></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Museum Events</h2>
-    <p class="section-desc">Exhibits and events at Sarasota-area museums</p>
-    <ul>
-      <li><a href="sarasota-museums-december-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-museums-january-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-museums-february-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Performing Art Events</h2>
-    <p class="section-desc">Theater, concerts, dance and shows</p>
-    <ul>
-      <li><a href="sarasota-performing-arts-dec-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-performing-arts-jan-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-performing-arts-feb-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Sports &amp; Outdoor Events</h2>
-    <p class="section-desc">Runs, sailing, golf and fishing tournaments, bike rides and outdoor fitness</p>
-    <ul>
-      <li><a href="sarasota-sports-outdoor-december-2026.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-sports-outdoor-january-2027.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-sports-outdoor-february-2027.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Water Activity Events</h2>
-    <p class="section-desc">Swimming, boating, kayaking, fishing, charters and cruises</p>
-    <ul>
-      <li><a href="sarasota-water-events-2026-12-december.html"><b>December 2026</b></a></li>
-      <li><a href="sarasota-water-events-2027-01-january.html"><b>January 2027</b></a></li>
-      <li><a href="sarasota-water-events-2027-02-february.html"><b>February 2027</b></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Breakfast &amp; Bakeries</h2>
-    <ul>
-      <li><a href="sarasota-breakfast-bakeries.html"><b>Sarasota-Area Breakfast &amp; Bakeries</b><span>By area, type and name</span></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Pubs &amp; Bars</h2>
-    <ul>
-      <li><a href="sarasota-pubs-bars.html"><b>Sarasota-Area Pubs &amp; Bars</b><span>By area, type and name</span></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Restaurants</h2>
-    <ul>
-      <li><a href="sarasota-restaurants.html"><b>Sarasota-Area Restaurants</b><span>By area, cuisine and name</span></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Sports Centers</h2>
-    <ul>
-      <li><a href="sarasota-sports-centers.html"><b>Sarasota-Area Sports Centers</b><span>Golf courses, tennis and pickleball, gyms, ice rinks and more</span></a></li>
-    </ul>
-  </div>
-  <div class="section">
-    <h2>Watercraft</h2>
-    <ul>
-      <li><a href="sarasota-watercraft.html"><b>Sarasota-Area Watercraft</b><span>Rentals, charters, marinas and boat-up dining, by area, category and name</span></a></li>
-    </ul>
-  </div>
-  <footer class="gen">Updated Friday, December 18, 2026, 3:49 PM ET</footer>
+  <section class="group events" aria-labelledby="events-h">
+    <div class="group-head"><h2 id="events-h">Events</h2><span class="sub">Weekly summary &amp; monthly listings</span><span class="n">27 pages</span></div>
+    <div class="tbl">
+        <div class="tr feature">
+          <h3>What's Happening This Week</h3>
+          <div class="d">Everything around Sarasota this week, from all the listings</div>
+          <ul>
+          <li><a href="sarasota-week-dec14-20-2026.html"><b>Dec 14–20, 2026</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Bingo &amp; Trivia Events</h3>
+          <div class="d">Bingo and trivia nights around town</div>
+          <ul>
+          <li><a href="sarasota-bingo-trivia-dec-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-bingo-trivia-jan-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-bingo-trivia-feb-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Community &amp; Civic Events</h3>
+          <div class="d">Town halls, public meetings, library events, volunteer days and fundraisers</div>
+          <ul>
+          <li><a href="sarasota-community-civic-december-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-community-civic-january-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-community-civic-february-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Festival Events</h3>
+          <div class="d">Festivals, fairs and community celebrations</div>
+          <ul>
+          <li><a href="sarasota-festivals-december-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-festivals-january-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-festivals-february-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Food &amp; Drink Events</h3>
+          <div class="d">Food and drink events, tastings and specials</div>
+          <ul>
+          <li><a href="sarasota-food-drink-december-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-food-drink-january-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-food-drink-february-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Live Music Events</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-music-weekend.html"><b>This Week's Live Music</b><span>Dec 18–20, 2026</span></a></li>
+          <li><a href="sarasota-music-3-months.html"><b>Next 3 Months of Bands</b><span>Weekends, Dec 18, 2026 – Mar 21, 2027</span><span>Many venues have limited information in advance</span></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Museum Events</h3>
+          <div class="d">Exhibits and events at Sarasota-area museums</div>
+          <ul>
+          <li><a href="sarasota-museums-december-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-museums-january-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-museums-february-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Performing Art Events</h3>
+          <div class="d">Theater, concerts, dance and shows</div>
+          <ul>
+          <li><a href="sarasota-performing-arts-dec-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-performing-arts-jan-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-performing-arts-feb-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Sports &amp; Outdoor Events</h3>
+          <div class="d">Runs, sailing, golf and fishing tournaments, bike rides and outdoor fitness</div>
+          <ul>
+          <li><a href="sarasota-sports-outdoor-december-2026.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-sports-outdoor-january-2027.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-sports-outdoor-february-2027.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Water Activity Events</h3>
+          <div class="d">Swimming, boating, kayaking, fishing, charters and cruises</div>
+          <ul>
+          <li><a href="sarasota-water-events-2026-12-december.html"><b>December 2026</b></a></li>
+          <li><a href="sarasota-water-events-2027-01-january.html"><b>January 2027</b></a></li>
+          <li><a href="sarasota-water-events-2027-02-february.html"><b>February 2027</b></a></li>
+          </ul>
+        </div>
+    </div>
+  </section>
+  <section class="group directories" aria-labelledby="dir-h">
+    <div class="group-head"><h2 id="dir-h">Directories</h2><span class="sub">Restaurants, bars, breakfast, sports centers &amp; watercraft</span><span class="n">5 pages</span></div>
+    <div class="tbl"><div class="inner">
+        <div class="tr">
+          <h3>Breakfast &amp; Bakeries</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-breakfast-bakeries.html"><b>Sarasota-Area Breakfast &amp; Bakeries</b><span>By area, type and name</span></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Pubs &amp; Bars</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-pubs-bars.html"><b>Sarasota-Area Pubs &amp; Bars</b><span>By area, type and name</span></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Restaurants</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-restaurants.html"><b>Sarasota-Area Restaurants</b><span>By area, cuisine and name</span></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Sports Centers</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-sports-centers.html"><b>Sarasota-Area Sports Centers</b><span>Golf courses, tennis and pickleball, gyms, ice rinks and more</span></a></li>
+          </ul>
+        </div>
+        <div class="tr">
+          <h3>Watercraft</h3>
+          <div class="d"></div>
+          <ul>
+          <li><a href="sarasota-watercraft.html"><b>Sarasota-Area Watercraft</b><span>Rentals, charters, marinas and boat-up dining, by area, category and name</span></a></li>
+          </ul>
+        </div>
+    </div></div>
+  </section>
+  <footer class="gen">Updated Saturday, December 19, 2026, 10:11 AM ET</footer>
 </div>
 </body></html>
